@@ -48,7 +48,7 @@ Exercise? randomPercentage(Set<String> selectedOptions) {
       _ => '1',
     };
     return Exercise(
-      question: '\\text{Calculer } $percent\\% \\text{ de } $number',
+      question: '\\text{Jediñ } $percent\\% \\text{ eus } $number',
       answer: _decimal(result),
       help: '$percent % = $multiplierText.',
       // 100 % : la réponse est le nombre lui-même, rien à détailler.
@@ -65,9 +65,9 @@ Exercise? randomPercentage(Set<String> selectedOptions) {
   final change = original * percent / 100;
   final result = original * multiplier;
   return Exercise(
-    question: '\\text{Calculer } $original \\text{ } ${increase ? 'augmenté' : 'diminué'} \\text{ de } $percent\\%.',
+    question: '\\text{Jediñ } $original \\text{ } ${increase ? 'kresket' : 'digresket'} \\text{ eus } $percent\\%.',
     answer: _decimal(result),
-    help: 'Utilise le coefficient multiplicateur correspondant à l’augmentation ou à la diminution.',
+    help: 'Implij ar c\'henefeder liesaer a glot gant ar c\'hresk pe an digresk.',
     details: _percentChangeSteps(original, percent, increase, multiplier, change, result),
   );
 }
@@ -94,9 +94,9 @@ Exercise? randomArea(Set<String> selectedOptions) {
     final diagramFoot = signedBase < 0 ? -baseFoot : baseFoot;
     final area = base * height / 2;
     return IllustratedExercise(
-      question: '\\text{Calculer l’aire du triangle ABC sachant que } AB = ${_decimal(base)}\\,cm, CD = ${_decimal(height)}\\,cm, AC = ${_decimal(side)}\\,cm \\text{ et } AB \\perp CD.',
+      question: '\\text{Jediñ gorread ABC pa ouzer ez eo } AB = ${_decimal(base)}\\,cm, CD = ${_decimal(height)}\\,cm, AC = ${_decimal(side)}\\,cm \\text{ hag } AB \\perp CD.',
       answer: '${_decimal(area)}\\,cm^2',
-      help: 'Repère la base et la hauteur perpendiculaire. La troisième longueur est une donnée à distinguer.',
+      help: 'Klask an diaz hag an uhelder.',
       details: '\\mathcal{A}_{ABC} = \\frac{AB \\times CD}{2} = \\frac{${_decimal(base)} \\times ${_decimal(height)}}{2} = ${_decimal(area)}\\,cm^2',
       visual: ExerciseVisual(
         kind: ExerciseVisualKind.triangle,
@@ -114,24 +114,22 @@ Exercise? randomArea(Set<String> selectedOptions) {
     final radius = randomFromInterval(1, 12);
     final diameter = radius * 2;
     final question = giveRadius
-        ? '\\text{Calculer l’aire du disque de centre B sachant que son rayon } AB = ${radius}\\,cm.'
-        : '\\text{Calculer l’aire du disque de centre B sachant que son diamètre } AC = ${diameter}\\,cm.';
+        ? '\\text{Jediñ gorread an disk B e greizenn pa ouzer ez eo e skin } AB = ${radius}\\,cm.'
+        : '\\text{Jediñ gorread an disk B e greizenn pa ouzer ez eo e ziametr } AC = ${diameter}\\,cm.';
     final radiusDetails = giveRadius
         ? 'AB = $radius\\,cm'
         : 'AB = AC \\div 2 = $diameter \\div 2 = $radius\\,cm';
     return Exercise(
       question: question,
       answer: '${radius * radius}\\pi\\,cm^2',
-      help: 'L’aire exacte d’un disque s’écrit pi multiplié par le rayon au carré. Si le diamètre est donné, commence par trouver le rayon.',
       details: '$radiusDetails \\quad \\mathcal{A} = \\pi \\times $radius^2 = \\pi \\times ${radius * radius} = ${radius * radius}\\pi\\,cm^2',
     );
   }
   final length = randomFromInterval(2, 12);
   final width = randomFromInterval(2, 12);
   return Exercise(
-    question: '\\text{Calculer l’aire du rectangle ABCD sachant que } AB = ${length}\\,cm \\text{ et } BC = ${width}\\,cm.',
+    question: '\\text{Jediñ gorread ar skouergormeg ABCD pa ouzer ez eo } AB = ${length}\\,cm \\text{ ha } BC = ${width}\\,cm.',
     answer: '${length * width}\\,cm^2',
-    help: 'Un rectangle a deux dimensions perpendiculaires : sa longueur et sa largeur.',
     details: '\\mathcal{A}_{ABCD} = AB \\times BC = $length \\times $width = ${length * width}\\,cm^2',
   );
 }

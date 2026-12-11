@@ -44,7 +44,7 @@ const divisibilityOptions = <ExerciseOptions>[
 
 const scientificOptions = <ExerciseOptions>[
   ExerciseOptions(id: 'decimal', label: 'Niver degel da skrivad skiantel'),
-  ExerciseOptions(id: 'normalize', label: 'Reizhañ ar mantissa'),
+  ExerciseOptions(id: 'normalize', label: 'Reizhañ ar mañtis'),
 ];
 
 const expressionOptions = <ExerciseOptions>[
@@ -79,14 +79,14 @@ Exercise? randomNumberLine(Set<String> selectedOptions) {
     return IllustratedExercise(
       question: '\\text{Peseurt absisenn zo d\'ar poent A ?}',
       answer: valueLatex,
-      help: 'Repère les graduations entières et compte les subdivisions jusqu’au point.',
+      help: 'Sell ouzh an dereziadurioù anterin ha kont an niver à disrannoù betek ar poent.',
       visual: visual,
     );
   }
   return IllustratedExercise(
-    question: '\\text{Placer le point A}($valueLatex) \\text{ sur la droite graduée.}',
+    question: '\\text{Lec\'hiañ ar poent A}($valueLatex) \\text{ war an eeunenn dereziet.}',
     answer: valueLatex,
-    help: 'La droite commence en $start et chaque unité est partagée en $subdivision graduations.',
+    help: 'An eeunenn a grog e $start ha pep unanenn a zo disrannet e $subdivision dereziadur.',
     visual: visual,
   );
 }
@@ -102,9 +102,8 @@ Exercise? randomExpansion(Set<String> selectedOptions) {
     final question = '(${_linearExpression(a, b)})(${_linearExpression(c, d)})';
     final coefficients = [b * d, a * d + b * c, a * c];
     return Exercise(
-      question: '\\text{Développer } $question',
+      question: '\\text{Dispakañ } $question',
       answer: _polynomial(coefficients),
-      help: 'Multiplie chaque terme de la première parenthèse par chaque terme de la seconde.',
       details: _expansionSteps(question, [
         '${_monomial(a, 'x')} \\times ${_parenMonomial(c, 'x')} + ${_parenMonomial(a, 'x')} \\times ${_parenMonomial(d)} + ${_parenMonomial(b)} \\times ${_parenMonomial(c, 'x')} + ${_parenMonomial(b)} \\times ${_parenMonomial(d)}',
         '${_monomial(a * c, 'x^{2}')} + ${_parenMonomial(a * d, 'x')} + ${_parenMonomial(b * c, 'x')} + ${_parenMonomial(b * d)}',
@@ -125,9 +124,8 @@ Exercise? randomExpansion(Set<String> selectedOptions) {
       ? [0, a * c, a * b]
       : [a * c, a * b];
   return Exercise(
-    question: '\\text{Développer } $question',
+    question: '\\text{Dispakañ } $question',
     answer: _polynomial(coefficients),
-    help: 'Distribue le facteur devant chaque terme de la parenthèse.',
     details: _expansionSteps(question, [
       '$outer \\times ${_parenMonomial(b, 'x')} $sign ${_parenMonomial(a, variable)} \\times ${c.abs()}',
       '${_monomial(a * b, includeX ? 'x^{2}' : 'x')} $sign ${_parenMonomial(a * c.abs(), variable)}',
@@ -145,9 +143,9 @@ Exercise? randomPower(Set<String> selectedOptions) {
     final total = firstPower + secondPower;
     final question = '$base^{$firstPower} \\times $base^{$secondPower}';
     return Exercise(
-      question: '\\text{Réduire en une puissance } $question',
+      question: '\\text{Skriv an disoc\'h gant ur galloud } $question',
       answer: _powerNotation(base, total),
-      help: 'Dans un produit de puissances de même base, additionne les exposants.',
+      help: 'Pa vez liesaet galloudoù o devez ar memes diaz e sammer o eksponantoù.',
       details: _powerSteps(
         question,
         '$base^{$firstPower + ${_parenthesizedExponent(secondPower)}}',
@@ -161,9 +159,9 @@ Exercise? randomPower(Set<String> selectedOptions) {
     final total = firstPower - secondPower;
     final question = '\\frac{$base^{$firstPower}}{$base^{$secondPower}}';
     return Exercise(
-      question: '\\text{Réduire en une puissance } $question',
+      question: '\\text{Skriv an disoc\'h gant ur galloud } $question',
       answer: _powerNotation(base, total),
-      help: 'Dans un quotient de puissances de même base, soustrais les exposants.',
+      help: 'Pa vez rannet galloudoù o devez ar memes diaz e lemer o eksponantoù.',
       details: _powerSteps(
         question,
         '$base^{$firstPower - ${_parenthesizedExponent(secondPower)}}',
@@ -177,9 +175,9 @@ Exercise? randomPower(Set<String> selectedOptions) {
     final total = firstPower * secondPower;
     final question = '\\left($base^{$firstPower}\\right)^{$secondPower}';
     return Exercise(
-      question: '\\text{Réduire en une puissance } $question',
+      question: '\\text{Skriv an disoc\'h gant ur galloud } $question',
       answer: _powerNotation(base, total),
-      help: 'Pour une puissance de puissance, multiplie les exposants.',
+      help: 'Pa jeder galloud ur galloud e liesaer an eksponantoù.',
       details: _powerSteps(
         question,
         '$base^{$firstPower \\times ${_parenthesizedExponent(secondPower)}}',
@@ -195,9 +193,9 @@ Exercise? randomPower(Set<String> selectedOptions) {
   final exponent = randomFromInterval(2, 4);
   final question = '\\left(\\frac{$numerator}{$denominator}\\right)^{$exponent}';
   return Exercise(
-    question: '\\text{Écrire sous la forme d’une fraction } $question',
+    question: '\\text{Skriv an disoc\'h gant ur gevrenn } $question',
     answer: '\\frac{$numerator^{$exponent}}{$denominator^{$exponent}}',
-    help: 'La puissance s’applique au numérateur et au dénominateur.',
+    help: 'An eksponant az a d\'an niverer ha d\'an anver.',
   );
 }
 
@@ -206,13 +204,13 @@ Exercise? randomSquare(Set<String> selectedOptions) {
   final root = randomFromInterval(1, 12);
   if (_chooseOption(selectedOptions) == 'root') {
     return Exercise(
-      question: '\\text{Calculer } \\sqrt{${root * root}}',
+      question: '\\text{Jediñ } \\sqrt{${root * root}}',
       answer: '$root',
       details: '\\sqrt{${root * root}} = $root \\text{ car } $root^2 = ${root * root}',
     );
   }
   return Exercise(
-    question: '\\text{Calculer } $root^2',
+    question: '\\text{Jediñ } $root^2',
     answer: '${root * root}',
     details: '$root^2 = $root \\times $root = ${root * root}',
   );
@@ -235,16 +233,15 @@ Exercise? randomEquation(Set<String> selectedOptions) {
     final absolute = b.abs();
     final x = c - b;
     return Exercise(
-      question: '\\text{Résoudre } x $symbol $absolute = $c',
+      question: '\\text{Diskoulmañ } x $symbol $absolute = $c',
       answer: 'x = $x',
-      help: 'Isole x en effectuant la même opération des deux côtés.',
       details: '\\begin{aligned}x $symbol $absolute $inverse $absolute &= $c $inverse $absolute \\\\ x &= $x\\end{aligned}',
     );
   }
   if (choice == 'multiplicative') {
     final answer = _fractionOrInteger(c, a);
     return Exercise(
-      question: '\\text{Résoudre } $ax = $c',
+      question: '\\text{Diskoulmañ } $ax = $c',
       answer: 'x = $answer',
       help: minusXHelp,
       details: '\\begin{aligned}\\frac{$ax}{$a} &= \\frac{$c}{$a} \\\\ x &= $answer${_decimalNote(c, a, answer)}\\end{aligned}',
@@ -255,7 +252,7 @@ Exercise? randomEquation(Set<String> selectedOptions) {
   final symbol = b < 0 ? '-' : '+';
   final inverse = b < 0 ? '+' : '-';
   return Exercise(
-    question: '\\text{Résoudre } $ax $symbol ${b.abs()} = $c',
+    question: '\\text{Diskoulmañ } $ax $symbol ${b.abs()} = $c',
     answer: 'x = $answer',
     help: minusXHelp,
     details: '\\begin{aligned}$ax $symbol ${b.abs()} $inverse ${b.abs()} &= $c $inverse ${b.abs()} \\\\ $ax &= $xNumerator \\\\ \\frac{$ax}{$a} &= \\frac{$xNumerator}{$a} \\\\ x &= $answer${_decimalNote(xNumerator, a, answer)}\\end{aligned}',
@@ -268,16 +265,16 @@ Exercise? randomDivisibility(Set<String> selectedOptions) {
   final number = randomFromInterval(12, 10000);
   final divisible = number % divisor == 0;
   final rule = switch (divisor) {
-    2 => 'Le chiffre des unités doit être pair.',
-    3 => 'La somme des chiffres doit être divisible par 3.',
-    4 => 'Le nombre formé par les deux derniers chiffres doit être divisible par 4.',
-    5 => 'Le chiffre des unités doit être 0 ou 5.',
-    9 => 'La somme des chiffres doit être divisible par 9.',
-    _ => 'Le chiffre des unités doit être 0.',
+    2 => 'Sifr an unanennoù a rank bezañ par.',
+    3 => 'Sammad ar sifroù a rank bezañ rannus dre 3.',
+    4 => 'An niver savet gant an daou sifr diwezhañ a rank bezañ rannus dre 4.',
+    5 => 'Sifr an unanennoù a rank bezañ 0 pe 5.',
+    9 => 'Sammad ar sifroù a rank bezañ rannus dre 9.',
+    _ => 'Sifr an unanennoù a rank bezañ 0.',
   };
   return Exercise(
-    question: '\\text{Le nombre } $number \\text{ est-il divisible par } $divisor ?',
-    answer: divisible ? '\\text{Oui}' : '\\text{Non}',
+    question: '\\text{Rannus eo } $number \\text{ dre } $divisor ?',
+    answer: divisible ? '\\text{Ya}' : '\\text{N\'eo ket}',
     help: rule,
     details: _divisibilitySteps(number, divisor, divisible),
   );
@@ -293,9 +290,9 @@ Exercise? randomScientificNotation(Set<String> selectedOptions) {
     final mantissaText = mantissaLatex.replaceAll('{,}', ',');
     final decimal = _shiftDecimalString(mantissaText, exponent);
     return Exercise(
-      question: '\\text{Écrire } ${decimal.replaceAll(',', '{,}')} \\text{ en notation scientifique.}',
+      question: '\\text{Embann } ${decimal.replaceAll(',', '{,}')} \\text{ gant ar skrivad skiantel.}',
       answer: '$mantissaLatex \\times 10^{$exponent}',
-      help: 'La mantisse doit être comprise entre 1 inclus et 10 exclu.',
+      help: 'Ar mañtis a rank bezañ etre 1 ha 10 ezlakaet.',
     );
   }
 
@@ -309,9 +306,9 @@ Exercise? randomScientificNotation(Set<String> selectedOptions) {
   final wrong = _decimal(wrongMantissa);
   final normalized = _decimal(normalizedMantissa);
   return Exercise(
-    question: '\\text{Mettre } $wrong \\times 10^{$exponent} \\text{ en notation scientifique.}',
+    question: '\\text{Embann } $wrong \\times 10^{$exponent} \\text{ gant ar skrivad skiantel.}',
     answer: '$normalized \\times 10^{$normalizedExponent}',
-    help: 'Déplace la virgule pour obtenir une mantisse comprise entre 1 inclus et 10 exclu, puis compense avec l’exposant.',
+    help: 'Cheñch plas d\'ar skej evit kaout ur mañtis etre 1 ha 10 ezlakaet, ha kempouez an eksponant.',
     details: '$wrong = $normalized \\times 10^{$shift} \\quad\\Longrightarrow\\quad $wrong \\times 10^{$exponent} = $normalized \\times 10^{$normalizedExponent}',
   );
 }
@@ -378,9 +375,9 @@ Exercise? randomExpression(Set<String> selectedOptions) {
     if (row != rows.last) rows.add(row);
   }
   return Exercise(
-    question: '\\text{Calculer } $expression \\text{ pour } x = $formattedX.',
+    question: '\\text{Jediñ } $expression \\text{ pa vez } x = $formattedX.',
     answer: '$answer',
-    help: 'Remplace x par sa valeur, en mettant entre parenthèses un nombre négatif.',
+    help: 'Erlerc\'hiañ x gant e dalvoud, un niver negativel vo lakaet etre kromelloù.',
     details: '\\begin{aligned}$expression &\\xrightarrow{x=$formattedX} ${rows.first}${rows.skip(1).map((row) => ' \\\\ &= $row').join()}\\end{aligned}',
   );
 }
@@ -565,7 +562,7 @@ String _shiftDecimalString(String value, int places) {
 }
 
 String _fractionOrInteger(int numerator, int denominator) {
-  if (denominator == 0) return '\\text{indéfini}';
+  if (denominator == 0) return '\\text{antermenet}';
   var n = numerator;
   var d = denominator;
   if (d < 0) {
